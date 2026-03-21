@@ -3,14 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Apex Trader — a free paper trading simulator with real market data, candlestick charts, and portfolio tracking. No real money involved." />
+  <meta property="og:title" content="Apex Trader — Paper Trading Simulator" />
+  <meta property="og:description" content="Practice trading risk-free with $100k of fake money, live quotes, and candlestick charts." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#0d1117" />
+  <link rel="preconnect" href="https://github.com" />
+  <link rel="dns-prefetch" href="https://github.com" />
   <title>Apex Trader — Paper Trading Simulator</title>
   <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --text-dim: #c9d1d9;
+      --green: #2ea043;
+      --green-hover: #3fb950;
+      --blue: #58a6ff;
+      --blue-dark: #1f6feb;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0d1117;
-      color: #e6edf3;
+      background: var(--bg);
+      color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -20,8 +40,8 @@
 
     .badge {
       background: #1a2332;
-      border: 1px solid #2ea043;
-      color: #2ea043;
+      border: 1px solid var(--green);
+      color: var(--green);
       padding: 4px 12px;
       border-radius: 20px;
       font-size: 12px;
@@ -36,7 +56,7 @@
       font-weight: 800;
       letter-spacing: -1px;
       text-align: center;
-      background: linear-gradient(135deg, #58a6ff, #2ea043);
+      background: linear-gradient(135deg, var(--blue), var(--green));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -45,7 +65,7 @@
 
     .subtitle {
       font-size: 18px;
-      color: #8b949e;
+      color: var(--text-muted);
       text-align: center;
       max-width: 520px;
       line-height: 1.6;
@@ -56,7 +76,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: #2ea043;
+      background: var(--green);
       color: #fff;
       font-size: 16px;
       font-weight: 700;
@@ -68,7 +88,7 @@
     }
 
     .download-btn:hover {
-      background: #3fb950;
+      background: var(--green-hover);
       transform: translateY(-1px);
     }
 
@@ -84,6 +104,12 @@
       margin-bottom: 60px;
     }
 
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
     .features {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -94,9 +120,6 @@
     }
 
     .feature {
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 10px;
       padding: 20px;
     }
 
@@ -109,21 +132,18 @@
       font-size: 14px;
       font-weight: 600;
       margin-bottom: 6px;
-      color: #e6edf3;
+      color: var(--text);
     }
 
     .feature p {
       font-size: 13px;
-      color: #8b949e;
+      color: var(--text-muted);
       line-height: 1.5;
     }
 
     .steps {
       max-width: 600px;
       width: 100%;
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 10px;
       padding: 28px 32px;
       margin-bottom: 40px;
     }
@@ -132,7 +152,7 @@
       font-size: 16px;
       font-weight: 700;
       margin-bottom: 20px;
-      color: #58a6ff;
+      color: var(--blue);
     }
 
     .step {
@@ -143,7 +163,7 @@
     }
 
     .step-num {
-      background: #1f6feb;
+      background: var(--blue-dark);
       color: #fff;
       font-size: 12px;
       font-weight: 700;
@@ -154,18 +174,17 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      margin-top: 1px;
     }
 
     .step-text {
       font-size: 14px;
-      color: #c9d1d9;
+      color: var(--text-dim);
       line-height: 1.5;
     }
 
     code {
-      background: #0d1117;
-      border: 1px solid #30363d;
+      background: var(--bg);
+      border: 1px solid var(--border);
       padding: 2px 6px;
       border-radius: 4px;
       font-family: "SF Mono", "Fira Code", monospace;
@@ -180,7 +199,7 @@
     }
 
     .footer a {
-      color: #58a6ff;
+      color: var(--blue);
       text-decoration: none;
     }
 
@@ -202,45 +221,45 @@
     href="https://github.com/Maxsamp/papertrading-app/archive/refs/heads/main.zip"
     download
   >
-    <svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Zm-1-5.47 3.22 3.22a.749.749 0 0 0 1.06 0L9.25 8.53V2.75a.75.75 0 0 0-1.5 0v5.69L4.53 5.22a.749.749 0 1 0-1.06 1.06l2.72 2.72-2.44 2.44Z"/></svg>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Zm-1-5.47 3.22 3.22a.749.749 0 0 0 1.06 0L9.25 8.53V2.75a.75.75 0 0 0-1.5 0v5.69L4.53 5.22a.749.749 0 1 0-1.06 1.06l2.72 2.72-2.44 2.44Z"/></svg>
     Download ZIP
   </a>
   <p class="hint">Requires Python 3.10+ &nbsp;|&nbsp; macOS, Windows, Linux</p>
 
   <div class="features">
-    <div class="feature">
+    <div class="feature card">
       <div class="icon">📈</div>
       <h3>Real Market Data</h3>
       <p>Live quotes and candlestick charts powered by Yahoo Finance.</p>
     </div>
-    <div class="feature">
+    <div class="feature card">
       <div class="icon">💼</div>
       <h3>Portfolio Tracker</h3>
       <p>Track holdings, P&amp;L, and allocation with a pie chart.</p>
     </div>
-    <div class="feature">
+    <div class="feature card">
       <div class="icon">🔔</div>
       <h3>Watchlist</h3>
       <p>Add tickers and monitor live prices at a glance.</p>
     </div>
-    <div class="feature">
+    <div class="feature card">
       <div class="icon">🌙</div>
       <h3>Dark UI</h3>
       <p>Professional trading-platform look inspired by TradingView.</p>
     </div>
-    <div class="feature">
+    <div class="feature card">
       <div class="icon">📊</div>
       <h3>Trade History</h3>
       <p>Full log of every buy and sell, saved to a local JSON file.</p>
     </div>
-    <div class="feature">
+    <div class="feature card">
       <div class="icon">🎮</div>
       <h3>$100k Starting Balance</h3>
       <p>Practice risk-free with fake money. Reset anytime in settings.</p>
     </div>
   </div>
 
-  <div class="steps">
+  <div class="steps card">
     <h2>How to run it after downloading</h2>
     <div class="step">
       <div class="step-num">1</div>
