@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Trader — Paper Trading Simulator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .badge {
+      background: #1a2332;
+      border: 1px solid #2ea043;
+      color: #2ea043;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      text-align: center;
+      background: linear-gradient(135deg, #58a6ff, #2ea043);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: #8b949e;
+      text-align: center;
+      max-width: 520px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #2ea043;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+      margin-bottom: 12px;
+    }
+
+    .download-btn:hover {
+      background: #3fb950;
+      transform: translateY(-1px);
+    }
+
+    .download-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #6e7681;
+      margin-bottom: 60px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      max-width: 800px;
+      width: 100%;
+      margin-bottom: 60px;
+    }
+
+    .feature {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .feature .icon {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .feature h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e6edf3;
+    }
+
+    .feature p {
+      font-size: 13px;
+      color: #8b949e;
+      line-height: 1.5;
+    }
+
+    .steps {
+      max-width: 600px;
+      width: 100%;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin-bottom: 40px;
+    }
+
+    .steps h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #58a6ff;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 16px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      background: #1f6feb;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-text {
+      font-size: 14px;
+      color: #c9d1d9;
+      line-height: 1.5;
+    }
+
+    code {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: "SF Mono", "Fira Code", monospace;
+      font-size: 12px;
+      color: #f0883e;
+    }
+
+    .footer {
+      font-size: 12px;
+      color: #484f58;
+      text-align: center;
+    }
+
+    .footer a {
+      color: #58a6ff;
+      text-decoration: none;
+    }
+
+    .footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="badge">Free &amp; Open Source</div>
+
+  <h1>Apex Trader</h1>
+  <p class="subtitle">
+    A professional paper trading simulator — dark UI, real market data,
+    candlestick charts, and a full portfolio tracker. No real money involved.
+  </p>
+
+  <a
+    class="download-btn"
+    href="https://github.com/Maxsamp/papertrading-app/archive/refs/heads/main.zip"
+    download
+  >
+    <svg viewBox="0 0 16 16"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Zm-1-5.47 3.22 3.22a.749.749 0 0 0 1.06 0L9.25 8.53V2.75a.75.75 0 0 0-1.5 0v5.69L4.53 5.22a.749.749 0 1 0-1.06 1.06l2.72 2.72-2.44 2.44Z"/></svg>
+    Download ZIP
+  </a>
+  <p class="hint">Requires Python 3.10+ &nbsp;|&nbsp; macOS, Windows, Linux</p>
+
+  <div class="features">
+    <div class="feature">
+      <div class="icon">📈</div>
+      <h3>Real Market Data</h3>
+      <p>Live quotes and candlestick charts powered by Yahoo Finance.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">💼</div>
+      <h3>Portfolio Tracker</h3>
+      <p>Track holdings, P&amp;L, and allocation with a pie chart.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🔔</div>
+      <h3>Watchlist</h3>
+      <p>Add tickers and monitor live prices at a glance.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🌙</div>
+      <h3>Dark UI</h3>
+      <p>Professional trading-platform look inspired by TradingView.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">📊</div>
+      <h3>Trade History</h3>
+      <p>Full log of every buy and sell, saved to a local JSON file.</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🎮</div>
+      <h3>$100k Starting Balance</h3>
+      <p>Practice risk-free with fake money. Reset anytime in settings.</p>
+    </div>
+  </div>
+
+  <div class="steps">
+    <h2>How to run it after downloading</h2>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">Unzip the downloaded file and open the folder.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">
+        Open a terminal in that folder and install dependencies:<br />
+        <code>pip install -r requirements.txt</code>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">
+        Launch the app:<br />
+        <code>python main.py</code>
+      </div>
+    </div>
+  </div>
+
+  <p class="footer">
+    Simulation only — no real trades. Data from Yahoo Finance. &nbsp;|&nbsp;
+    <a href="https://github.com/Maxsamp/papertrading-app">View on GitHub</a>
+  </p>
+
+</body>
+</html>
