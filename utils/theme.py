@@ -2,6 +2,20 @@
 Dark trading platform color theme and style configuration.
 """
 
+import sys
+import platform
+
+def _system_fonts():
+    """Return the best available UI and mono fonts for this OS."""
+    if sys.platform == "darwin":  # macOS
+        return "Helvetica Neue", "Menlo"
+    elif sys.platform == "win32":
+        return "Segoe UI", "Consolas"
+    else:  # Linux
+        return "DejaVu Sans", "DejaVu Sans Mono"
+
+_FONT_FAMILY, _FONT_MONO = _system_fonts()
+
 DARK = {
     # Backgrounds
     "bg_primary": "#0D0F14",
@@ -64,9 +78,9 @@ DARK = {
     "table_row_even": "#111318",
     "table_select": "#1E3A5F",
 
-    # Fonts (using system fonts)
-    "font_family": "Segoe UI",
-    "font_mono": "Consolas",
+    # Fonts (platform-aware)
+    "font_family": _FONT_FAMILY,
+    "font_mono": _FONT_MONO,
 }
 
 LIGHT = {
